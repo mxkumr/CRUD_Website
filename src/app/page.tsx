@@ -3,6 +3,7 @@ import SmoothScroll from '@/components/site/SmoothScroll';
 import CustomCursor from '@/components/site/CustomCursor';
 import Navigation from '@/components/site/Navigation';
 import Hero from '@/components/site/Hero';
+import AiStudioBanner from '@/components/site/AiStudioBanner';
 import WorkGrid from '@/components/site/WorkGrid';
 import Capabilities from '@/components/site/Capabilities';
 import ShowcasePreview from '@/components/site/ShowcasePreview';
@@ -35,7 +36,8 @@ export default function HomePage() {
             <p>{siteConfig.description}</p>
             <p>
               <a href="/work">Work</a> · <a href="/showcase">Showcase</a> ·{' '}
-              <a href="/capabilities">Capabilities</a> · <a href="/contact">Contact</a>
+              <a href="/capabilities">Capabilities</a> ·{' '}
+              <a href="/ai-studio/in">CRUD AI &amp; Automations</a> · <a href="/contact">Contact</a>
             </p>
           </div>
         </noscript>
@@ -43,6 +45,7 @@ export default function HomePage() {
         <Navigation />
         <main>
           <Hero />
+          <AiStudioBanner />
           <WorkGrid />
           <Capabilities />
           <ShowcasePreview />

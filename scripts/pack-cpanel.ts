@@ -56,6 +56,7 @@ ENV VARS (contact form — Resend)
   RESEND_API_KEY=re_xxxxxxxx
   RESEND_FROM="CRUD Studio <hello@thecrudstudio.com>"
   CONTACT_TO=thecrudstudio@gmail.com
+  NEXT_PUBLIC_WHATSAPP_NUMBER=918778645672
 
   # Optional SMTP fallback if Resend is not set:
   # SMTP_HOST=mail.thecrudstudio.com
@@ -181,7 +182,20 @@ async function main() {
   rmrf(path.join(STAGING, 'node_modules'));
 
   fs.writeFileSync(path.join(STAGING, 'DEPLOY.txt'), DEPLOY_README);
-  fs.copyFileSync(path.join(ROOT, '.env.example'), path.join(STAGING, '.env.example'));
+  const envExample = path.join(ROOT, '.env.example');
+  if (fs.existsSync(envExample)) {
+    fs.copyFileSync(envExample, path.join(STAGING, '.env.example'));
+  } else {
+    fs.writeFileSync(
+      path.join(STAGING, '.env.example'),
+      [
+        'RESEND_API_KEY=',
+        'RESEND_FROM="CRUD Studio <hello@thecrudstudio.com>"',
+        'CONTACT_TO=thecrudstudio@gmail.com',
+        '',
+      ].join('\n'),
+    );
+  }
 
   // Trim standalone package.json to production start script only
   const pkgPath = path.join(STAGING, 'package.json');

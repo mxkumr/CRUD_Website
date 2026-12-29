@@ -14,6 +14,7 @@ const links: NavLink[] = [
   { label: 'Showcase', href: '/showcase' },
   { label: 'Capabilities', href: '/capabilities' },
   { label: 'Studio', href: '/studio' },
+  { label: 'CRUD AI & Automations', href: '/ai-studio/in' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -85,13 +86,13 @@ export default function Navigation() {
             </Link>
           </Magnetic>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
             {links.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 data-cursor="hover"
-                className="group relative overflow-hidden font-display text-sm uppercase tracking-widest text-bone-dim transition-colors hover:text-bone"
+                className="group relative overflow-hidden whitespace-nowrap font-display text-[0.72rem] uppercase tracking-[0.16em] text-bone-dim transition-colors hover:text-bone xl:text-sm xl:tracking-widest"
               >
                 <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                   {link.label}
@@ -190,8 +191,12 @@ export default function Navigation() {
               {links.map((link, i) => {
                 const inner = (
                   <>
-                    <span className="font-display text-sm text-volt">0{i + 1}</span>
-                    <span className="font-display text-5xl font-bold uppercase leading-none tracking-tight text-bone transition-transform duration-500 group-hover:translate-x-4 md:text-8xl">
+                    <span className="font-display text-sm text-volt">{String(i + 1).padStart(2, '0')}</span>
+                    <span
+                      className={`font-display font-bold uppercase leading-none tracking-tight text-bone transition-transform duration-500 group-hover:translate-x-4 ${
+                        link.label.length > 18 ? 'text-3xl md:text-6xl' : 'text-5xl md:text-8xl'
+                      }`}
+                    >
                       {link.label}
                     </span>
                     <span className="ml-auto hidden font-serif text-2xl italic text-bone-dim opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block">
